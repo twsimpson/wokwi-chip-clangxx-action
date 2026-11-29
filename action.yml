@@ -1,12 +1,5 @@
 name: 'Compile Wokwi Custom Chip (C/C++)'
 description: 'Compiles a Wokwi custom chip using clang++'
-inputs:
-  sources:
-    description: 'List of C/C++ source files'
-    required: true
-    default: 'main.cpp'
 runs:
   using: 'docker'
   image: 'Dockerfile'
-  env:
-    SOURCES: ${{ inputs.sources }}
