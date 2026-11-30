@@ -1,10 +1,6 @@
-FROM alpine:3.21
-
-RUN apk update && \
-    apk add clang llvm lld git make cmake ninja-build curl libc++-dev wasi-sdk
+FROM twsimpson/wasi-sdk-sysroot:latest
 
 COPY entrypoint.sh /entrypoint.sh
-
-RUN chmod +x /entrypoint.sh
+RUN chmod 0755 /entrypoint.sh
 
 ENTRYPOINT ["/entrypoint.sh"]
